@@ -2,9 +2,11 @@ locals {
   trail_arn = "arn:aws:cloudtrail:${local.region}:${var.account_id}:trail/${local.name}"
 }
 
-# Object reads and writes in the pilot data bucket, and nothing else.
+# Object reads and writes in the pilot data bucket, and nothing else. The provider starts a new trail before it
+# installs the selector, and a new trail records management events. So the trail is created stopped.
 resource "aws_cloudtrail" "pilot" {
   name                          = local.name
+  enable_logging                = var.trail_logging
   s3_bucket_name                = aws_s3_bucket.pilot["logs"].bucket
   is_multi_region_trail         = false
   include_global_service_events = false
@@ -28,6 +30,13 @@ resource "aws_cloudtrail" "pilot" {
   }
 
   depends_on = [aws_s3_bucket_policy.pilot]
+}
+
+check "audit_trail" {
+  assert {
+    condition     = var.trail_logging
+    error_message = "The audit trail is off. Uploads must not start until trail_logging is true."
+  }
 }
 
 # Reports late and stops nothing. The tag must already be an active cost allocation tag; see the README.

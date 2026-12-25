@@ -9,6 +9,7 @@ variables {
   operator_principal_arn = "arn:aws:iam::123456789012:user/operator"
   analyst_principal_arns = ["arn:aws:iam::123456789012:role/team/reader"]
   budget_alert_emails    = ["pilot@example.com"]
+  trail_logging          = true
 }
 
 run "storage" {
@@ -334,6 +335,29 @@ run "audit_and_budget" {
       [aws_glue_catalog_database.pilot.tags, aws_athena_workgroup.pilot.tags, aws_cloudtrail.pilot.tags, aws_budgets_budget.pilot.tags],
     ) : tags == tomap({ Pilot = "sf-analytics", ManagedBy = "opentofu" })])
     error_message = "Every taggable resource carries the pilot tags."
+  }
+}
+
+# The first apply: the trail and its selector exist before anything is recorded, and the plan warns that it is off.
+run "trail_is_created_stopped" {
+  command = plan
+  variables {
+    trail_logging = null # the default
+  }
+  expect_failures = [check.audit_trail]
+
+  assert {
+    condition     = !aws_cloudtrail.pilot.enable_logging && length(aws_cloudtrail.pilot.advanced_event_selector) == 1
+    error_message = "A new trail must not record before its selector is installed."
+  }
+}
+
+run "trail_is_started" {
+  command = plan
+
+  assert {
+    condition     = aws_cloudtrail.pilot.enable_logging
+    error_message = "trail_logging starts the trail."
   }
 }
 

@@ -103,6 +103,13 @@ variable "enable_lineage" {
   default     = false
 }
 
+variable "trail_logging" {
+  description = "Record object events. Leave false for the apply that creates the trail, then set true; see the README."
+  type        = bool
+  default     = false
+  nullable    = false
+}
+
 variable "writer_permissions" {
   description = "Keep the writer role's permissions. False removes them and leaves the role, its trust and its session deny."
   type        = bool

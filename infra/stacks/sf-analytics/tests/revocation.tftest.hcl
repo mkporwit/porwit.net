@@ -9,6 +9,7 @@ variables {
   operator_principal_arn = "arn:aws:iam::123456789012:user/operator"
   analyst_principal_arns = ["arn:aws:iam::123456789012:role/team/reader"]
   budget_alert_emails    = ["pilot@example.com"]
+  trail_logging          = true
 }
 
 run "writer_only" {

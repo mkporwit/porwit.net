@@ -28,6 +28,14 @@ Several inputs match separate lines of the G1 form. If a line is not ticked, swi
 | Synthetic lineage (WRITE-6 and READ-5) | `enable_lineage = true` only if ticked |
 | Short-lived expiry test (OPS-3) | `expiration_days = 1` during the test, then back to 90 |
 
+The audit trail takes two applies. The provider starts a new trail before it installs the selector, and a new trail records all management events in the region. If the selector call then failed, that would continue. So:
+
+1. Apply with `trail_logging = false`, the default. The trail exists with its selector and records nothing. The plan warns that the trail is off.
+2. Run `aws cloudtrail get-event-selectors --trail-name sf-analytics-pilot`. It must show one advanced selector, for object events of the data bucket only.
+3. Set `trail_logging = true` and apply. The only change to the trail is that it starts. Uploads must not start before this.
+
+Setting it back to false stops the trail, which needs `cloudtrail:StopLogging` from OPS-9.
+
 `enable_lineage = false` after lineage was on removes the lineage expiry rule, so objects still under `v1/lineage/` would stay forever. Wait until that prefix is empty before switching it off. The change also deletes the lineage table and view, which needs `glue:DeleteTable` from OPS-9.
 
 ## Query layer
@@ -95,6 +103,7 @@ These are the exact actions behind the packet's OPS rows. `<state>` is `jobtrack
 - `s3:ListBucket` on `<state>`, with `s3:prefix` equal to `sf-analytics/terraform.tfstate`
 - `s3:GetObject`, `s3:PutObject` on `<state>/sf-analytics/terraform.tfstate`
 - `dynamodb:GetItem`, `dynamodb:PutItem`, `dynamodb:DeleteItem` on table `jobtracker-tflock`, with `dynamodb:LeadingKeys` limited to `<state>/sf-analytics/terraform.tfstate` and the same key ending in `-md5`
+- First use is a check for `I2`: while the state object does not exist yet, S3 may answer the backend with 403 instead of 404, because the operator may not list the whole bucket.
 
 **OPS-2, data bucket.** On `<data>` only:
 
