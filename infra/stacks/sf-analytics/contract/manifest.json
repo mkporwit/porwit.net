@@ -1,0 +1,222 @@
+{
+  "manifest_v": 1,
+  "streams": {
+    "events-v3": {
+      "table": "sf_events_v3",
+      "schema_v": 3,
+      "prefix": "v3/events",
+      "id_field": "event_id",
+      "columns": [
+        {
+          "name": "schema_v",
+          "type": "int"
+        },
+        {
+          "name": "project_id",
+          "type": "string"
+        },
+        {
+          "name": "run_id",
+          "type": "string"
+        },
+        {
+          "name": "job_id",
+          "type": "string"
+        },
+        {
+          "name": "event_id",
+          "type": "string"
+        },
+        {
+          "name": "event_kind",
+          "type": "string"
+        },
+        {
+          "name": "event_day",
+          "type": "string"
+        },
+        {
+          "name": "host_kind",
+          "type": "string"
+        },
+        {
+          "name": "phase",
+          "type": "string"
+        },
+        {
+          "name": "attempt",
+          "type": "int"
+        },
+        {
+          "name": "family",
+          "type": "string"
+        },
+        {
+          "name": "outcome",
+          "type": "string"
+        },
+        {
+          "name": "exit_code",
+          "type": "int"
+        },
+        {
+          "name": "duration_ms",
+          "type": "bigint"
+        },
+        {
+          "name": "output_bytes",
+          "type": "bigint"
+        },
+        {
+          "name": "output_state",
+          "type": "string"
+        },
+        {
+          "name": "repeat_after_error",
+          "type": "boolean"
+        },
+        {
+          "name": "gap_code",
+          "type": "string"
+        },
+        {
+          "name": "review_scope",
+          "type": "string"
+        },
+        {
+          "name": "review_round",
+          "type": "int"
+        },
+        {
+          "name": "review_pass",
+          "type": "int"
+        },
+        {
+          "name": "implementation_host",
+          "type": "string"
+        },
+        {
+          "name": "implementation_model",
+          "type": "string"
+        },
+        {
+          "name": "reviewer_host",
+          "type": "string"
+        },
+        {
+          "name": "reviewer_model",
+          "type": "string"
+        },
+        {
+          "name": "reviewer_policy",
+          "type": "string"
+        },
+        {
+          "name": "reviewer_isolation",
+          "type": "string"
+        },
+        {
+          "name": "reviewer_fallback",
+          "type": "boolean"
+        },
+        {
+          "name": "review_verdict",
+          "type": "string"
+        },
+        {
+          "name": "findings_count",
+          "type": "int"
+        },
+        {
+          "name": "implementation_provider",
+          "type": "string"
+        },
+        {
+          "name": "reviewer_provider",
+          "type": "string"
+        },
+        {
+          "name": "implementation_evidence",
+          "type": "string"
+        },
+        {
+          "name": "reviewer_evidence",
+          "type": "string"
+        }
+      ]
+    },
+    "lineage-v1": {
+      "table": "sf_lineage_v1",
+      "schema_v": 1,
+      "prefix": "v1/lineage",
+      "id_field": "link_id",
+      "columns": [
+        {
+          "name": "schema_v",
+          "type": "int"
+        },
+        {
+          "name": "project_id",
+          "type": "string"
+        },
+        {
+          "name": "run_id",
+          "type": "string"
+        },
+        {
+          "name": "story_id",
+          "type": "string"
+        },
+        {
+          "name": "link_id",
+          "type": "string"
+        },
+        {
+          "name": "link_kind",
+          "type": "string"
+        },
+        {
+          "name": "job_id",
+          "type": "string"
+        },
+        {
+          "name": "attempt",
+          "type": "int"
+        },
+        {
+          "name": "review_event_id",
+          "type": "string"
+        },
+        {
+          "name": "provider",
+          "type": "string"
+        },
+        {
+          "name": "namespace_id",
+          "type": "string"
+        },
+        {
+          "name": "artifact_ref",
+          "type": "string"
+        },
+        {
+          "name": "pr_role",
+          "type": "string"
+        },
+        {
+          "name": "head_sha",
+          "type": "string"
+        },
+        {
+          "name": "merge_sha",
+          "type": "string"
+        },
+        {
+          "name": "target_kind",
+          "type": "string"
+        }
+      ]
+    }
+  },
+  "sha256": "cb326f0be9405cea5a4f7295f49634617bc5dafd5defc853d9b0dcca1bcbf127"
+}

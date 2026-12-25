@@ -1,0 +1,33 @@
+name: sf-analytics
+
+# Offline checks only: no AWS credentials, no backend, a mocked provider.
+on:
+  pull_request:
+    paths:
+      - infra/stacks/sf-analytics/**
+      - .github/workflows/sf-analytics.yml
+
+permissions:
+  contents: read
+
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      AWS_EC2_METADATA_DISABLED: "true"
+    defaults:
+      run:
+        working-directory: infra/stacks/sf-analytics
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: opentofu/setup-opentofu@a1320f892987e89d278cc92dc5adc984fb93aca4 # v2.0.2
+        with:
+          tofu_version: 1.13.13
+          tofu_wrapper: false
+      - run: tofu fmt -check -recursive -diff
+      - run: tofu init -backend=false -input=false -lockfile=readonly
+      - run: tofu validate
+      - run: tofu test
