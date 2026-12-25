@@ -36,6 +36,7 @@ htmlcov/
 **/.build/
 *.tfstate
 *.tfstate.*
+terraform.tfvars
 # Note: .terraform.lock.hcl files are intentionally tracked for reproducible builds
 
 # IDE
@@ -57,3 +58,7 @@ data/
 
 # Claude
 .claude/
+
+# software-factory
+.sf/
+.worktrees/
